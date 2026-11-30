@@ -7,8 +7,15 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
-from jev_sentinel.installer import *
+from jev_sentinel.core import load_policy
+from jev_sentinel.installer import (
+    apply_operations,
+    file_bytes,
+    make_plan,
+    select_targets,
+    shell_command,
+    uninstall,
+)
 
 NO_BIN=lambda _:None
 
@@ -49,18 +56,40 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue((self.home/'.config/opencode/plugins/jev-sentinel.ts').exists())
         self.assertTrue((self.home/'.pi/agent/extensions/jev-sentinel.ts').exists())
 
-    def test_preserve_existing_native_settings_and_hooks(self):
-        path=self.home/'.claude/settings.json'
+    def test_claude_lifecycle_preserves_existing_settings_and_operator_policy(self):
+        path = self.home / '.claude/settings.json'
         path.parent.mkdir(parents=True)
-        original={'env':{'FOO':'kept'},'permissions':{'deny':['Bash(rm:*)']},
-                  'hooks':{'PreToolUse':[{'matcher':'Read','hooks':[{'type':'command','command':'echo existing'}]}]}}
-        path.write_text(json.dumps(original))
-        self.install(self.targets('claude'))
-        after=json.loads(path.read_text())
-        self.assertEqual(after['env'],original['env'])
-        self.assertEqual(after['permissions'],original['permissions'])
-        self.assertEqual(after['hooks']['PreToolUse'][0],original['hooks']['PreToolUse'][0])
-        self.assertEqual(len(after['hooks']['PreToolUse']),2)
+        original = {
+            'env': {'FOO': 'kept'},
+            'permissions': {'deny': ['Bash(rm:*)']},
+            'hooks': {'PreToolUse': [{'matcher': 'Read', 'hooks': [
+                {'type': 'command', 'command': 'echo existing'},
+            ]}]},
+        }
+        original_bytes = (json.dumps(original) + '\n').encode()
+        path.write_bytes(original_bytes)
+        targets = self.targets('claude')
+        self.install(targets)
+        installed = path.read_bytes()
+        after = json.loads(installed)
+        self.assertEqual(after['env'], original['env'])
+        self.assertEqual(after['permissions'], original['permissions'])
+        self.assertEqual(after['hooks']['PreToolUse'][0], original['hooks']['PreToolUse'][0])
+        self.assertEqual(len(after['hooks']['PreToolUse']), 2)
+
+        policy = self.state / 'policy.json'
+        operator_policy = json.loads(policy.read_bytes())
+        operator_policy['backend'] = 'jev'
+        operator_bytes = json.dumps(operator_policy).encode()
+        policy.write_bytes(operator_bytes)
+        self.install(targets)
+        self.assertEqual(path.read_bytes(), installed)
+        self.assertEqual(policy.read_bytes(), operator_bytes)
+
+        uninstall(self.state, True)
+        self.assertEqual(path.read_bytes(), original_bytes)
+        self.assertFalse((self.state / 'runtime/launch.py').exists())
+        self.assertEqual(policy.read_bytes(), operator_bytes)
 
     def test_idempotent_no_duplicate_hooks(self):
         ts=self.targets('claude,codex,gemini,cursor,copilot')
@@ -69,17 +98,6 @@ class InstallerTests(unittest.TestCase):
         self.install(ts)
         after={str(o.path):file_bytes(o.path) for o in self.plan(ts)}
         self.assertEqual(before,after)
-
-    def test_uninstall_restores_exact_original_bytes(self):
-        path=self.home/'.claude/settings.json'
-        path.parent.mkdir(parents=True)
-        original=b'{ "permissions": {"defaultMode": "default"} }\n'
-        path.write_bytes(original)
-        self.install(self.targets('claude'))
-        uninstall(self.state,True)
-        self.assertEqual(path.read_bytes(),original)
-        self.assertFalse((self.state/'runtime/launch.py').exists())
-        self.assertTrue((self.state/'policy.json').exists())
 
     def test_uninstall_conflict_makes_no_changes(self):
         self.install(self.targets('claude,codex'))
@@ -151,16 +169,6 @@ class InstallerTests(unittest.TestCase):
         (self.home/'.claude').symlink_to(target,target_is_directory=True)
         with self.assertRaises(ValueError):
             self.targets('claude')
-
-    def test_operator_policy_is_retained_across_reinstall_uninstall(self):
-        ts=self.targets('claude')
-        self.install(ts)
-        p=self.state/'policy.json'
-        obj=json.loads(p.read_text());obj['backend']='jev'
-        p.write_text(json.dumps(obj))
-        self.install(ts)
-        uninstall(self.state,True)
-        self.assertEqual(json.loads(p.read_text())['backend'],'jev')
 
     def test_native_enable_failure_rolls_back_files(self):
         path=self.home/'.hermes/config.yaml'
