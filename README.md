@@ -6,7 +6,7 @@
 
 **Observe agent boundaries. Evaluate risk. Keep authorization with the host.**
 
-![Python: 3.10%2B](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square) ![Adapters: 9](https://img.shields.io/badge/Adapters-9-0f766e?style=flat-square) ![Status: Reference_implementation](https://img.shields.io/badge/Status-Reference_implementation-a16207?style=flat-square)
+![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square) ![Adapters: 9](https://img.shields.io/badge/Adapters-9-0f766e?style=flat-square) ![Status: Reference_implementation](https://img.shields.io/badge/Status-Reference_implementation-a16207?style=flat-square)
 
 [Install](#install) · [Harness coverage](#native-coverage-at-a-glance) · [Python SDK](#other-entry-points) · [Security](SECURITY.md) · [Operations](docs/OPERATIONS.md)
 
@@ -45,7 +45,8 @@ flowchart LR
 
 ## Install
 
-Extract the package and run these commands from its root. `python` below must be
+Clone the repository (`git clone https://github.com/Jev-Engineering/jev-sentinel.git`) or
+extract the release package, and run these commands from its root. `python` below must be
 Python 3.10 or later; `python3` or `py -3` may be the appropriate command locally.
 
 ```sh
@@ -65,8 +66,10 @@ python install.py --targets openclaw,hermes,opencode,codex,claude --apply
 `all` means all nine implemented adapters, not every agent product or every
 account/container on the machine. Missing harnesses are staged, not installed.
 No service is started or restarted. Run under the intended harness user; do not
-use sudo just to reach more profiles. The standalone `install_jev_sentinel.py`
-attachment embeds this same package and accepts the same arguments.
+use sudo just to reach more profiles. A standalone `install_jev_sentinel.py` is
+not in the repository; build it with `python tools/build_release.py --out DIR`
+(DIR must be outside the source tree). It embeds this same package and accepts
+the same arguments.
 
 The installed runtime lives at `~/.jev-sentinel/runtime/`; hooks use an absolute
 interpreter path and launcher path. The downloaded source can be removed after
@@ -254,7 +257,9 @@ python install.py --uninstall --apply
 The Node tests use mock host callback dispatch and a real Node-to-Python bridge;
 they do not launch actual harnesses. Windows command construction is unit-tested;
 Windows/macOS native-host execution was not performed in the build environment.
-A cross-platform CI recipe is included but has not been run here.
+The `reference-contract-tests` workflow runs these unit and Node tests on GitHub
+Actions for every push and pull request, on Ubuntu, Windows and macOS with
+Python 3.10 and 3.13.
 
 Backups are private files under the state directory, and shared JSON settings are
 merged without removing unrelated hooks. Strict JSON is required for automated
