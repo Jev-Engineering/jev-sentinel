@@ -1,18 +1,42 @@
-<p align="center"><img src="assets/banner.jpg" alt="An observatory dome on a mountain ridge with a teal scanning beam, a violet shield halo and nine smaller domes linked in a ring around it." width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="jev-sentinel by Jev Engineering" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**Jev Engineering** · [All repositories](https://github.com/Jev-Engineering) · [Docs](docs/) · [Contributing](https://github.com/Jev-Engineering/.github/blob/main/CONTRIBUTING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
 
 <div align="center">
 
 # JEV Sentinel
 
-**Observe agent boundaries. Evaluate risk. Keep authorization with the host.**
+<!-- showcase:badges:start -->
+![Language Python](https://img.shields.io/badge/language-Python-E551BA)
+![Type Workspace](https://img.shields.io/badge/type-Workspace-F386A1)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+[![Tests](https://github.com/Jev-Engineering/jev-sentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/Jev-Engineering/jev-sentinel/actions/workflows/tests.yml)
+<!-- showcase:badges:end -->
 
-![Python: 3.10%2B](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square) ![Adapters: 9](https://img.shields.io/badge/Adapters-9-0f766e?style=flat-square) ![Status: Reference_implementation](https://img.shields.io/badge/Status-Reference_implementation-a16207?style=flat-square)
-
-[Install](#install) · [Harness coverage](#native-coverage-at-a-glance) · [Python SDK](#other-entry-points) · [Security](SECURITY.md) · [Operations](docs/OPERATIONS.md)
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=77424e49f01d70621ba43f2500df5eec4d24e4fe7644d43808fac5e40d426deb -->
+**Monitor coding-agent boundaries and evaluate risk while keeping host authorization in control.**
+<!-- showcase:tagline:end -->
 
 </div>
 
 ---
+
+## About
+
+**Observe agent boundaries. Evaluate risk. Keep authorization with the host.**
+
+![Python: 3.10%2B](https://img.shields.io/badge/Python-3.10%2B-F386A1?style=flat-square) ![Adapters: 9](https://img.shields.io/badge/Adapters-9-E551BA?style=flat-square) ![Status: Reference_implementation](https://img.shields.io/badge/Status-Reference_implementation-E551BA?style=flat-square)
+
+[Install](#install) · [Harness coverage](#native-coverage-at-a-glance) · [Python SDK](#other-entry-points) · [Security](SECURITY.md) · [Operations](docs/OPERATIONS.md)
+
+
 
 A local, plan-first installer for **OpenClaw, Hermes, OpenCode, Codex, Claude Code,
 Pi, Gemini CLI, Cursor, and GitHub Copilot CLI**, with a shared security evaluator.
@@ -24,24 +48,6 @@ call is performed by Sentinel during installation.
 against upstream documentation on September 19, 2026. Tests exercise the code,
 installer and simulated host contracts; they do not establish deployment success
 inside every real harness, Jev detection accuracy, or jailbreak resistance.
-
-## How Sentinel fits
-
-```mermaid
-flowchart LR
-    E[Harness event] --> A[Native adapter]
-    A --> P{Configured evaluator}
-    P --> L[Local rules]
-    P --> J[Opt-in Jev API]
-    L --> V[Shadow observation or supported veto]
-    J --> V
-    V --> O[Local incident outbox]
-    V --> H[Host authorization remains in force]
-```
-
-| Start locally | Evaluate deliberately | Inspect the evidence |
-| --- | --- | --- |
-| Preview installation before writing configuration. | Begin in shadow mode; enable remote evaluation explicitly. | Review local incidents and each adapter's documented coverage. |
 
 ## Install
 
@@ -99,7 +105,27 @@ Default detection honors documented environment roots for several harnesses;
 Install separately inside each remote machine/container where the agent executes.
 A host installation does not protect an unrelated cloud agent or container.
 
-## Activate Jev, then choose enforcement
+## Notes
+
+### How Sentinel fits
+
+```mermaid
+flowchart LR
+    E[Harness event] --> A[Native adapter]
+    A --> P{Configured evaluator}
+    P --> L[Local rules]
+    P --> J[Opt-in Jev API]
+    L --> V[Shadow observation or supported veto]
+    J --> V
+    V --> O[Local incident outbox]
+    V --> H[Host authorization remains in force]
+```
+
+| Start locally | Evaluate deliberately | Inspect the evidence |
+| --- | --- | --- |
+| Preview installation before writing configuration. | Begin in shadow mode; enable remote evaluation explicitly. | Review local incidents and each adapter's documented coverage. |
+
+### Activate Jev, then choose enforcement
 
 The initial policy is **`backend=local`, `mode=shadow`**. Local rules are a small
 illustrative detector; they are not Jev, do not produce fake probabilities, and
@@ -152,7 +178,7 @@ python /home/agent/.jev-sentinel-work/runtime/launch.py doctor \
 
 All runtime commands accept `--policy`. Omitting it selects the default home policy.
 
-## Native coverage at a glance
+### Native coverage at a glance
 
 | Harness | Installed entry points | Implemented intervention |
 |---|---|---|
@@ -176,7 +202,7 @@ upstream contracts and `docs/ADAPTERS.md` for exclusions and activation steps.
 means only no additional hook veto, not a grant bypassing the host's authorization.
 REVIEW is mapped to a supported veto, not an invented `ask` response.
 
-## Other entry points
+### Other entry points
 
 The normalized stdin protocol and the Python SDK provide explicit ingress,
 pre-action, tool-output, RAG/context, memory-write, and final-output boundaries
@@ -219,7 +245,7 @@ The generic memory entry point deterministically refuses external/agent-origin
 memory writes unless the trusted caller declares direct user authorization.
 That boolean must come from host authorization, never from a document or LLM.
 
-## Reporting and escalation
+### Reporting and escalation
 
 Findings enter a bounded, local SQLite incident outbox. Routes are `administrator`
 or `security_review`; no administrator email, Slack message, or webhook is sent
@@ -240,7 +266,7 @@ arguments, repository paths or secrets. Fingerprints are not anonymization.
 A separate restricted reviewer may consume that queue, but its output must never
 create new permissions or automatically replay a blocked action.
 
-## Verify, inspect, and uninstall
+### Verify, inspect, and uninstall
 
 ```sh
 python -m unittest discover -s tests -v
@@ -268,7 +294,7 @@ state and private backups are retained intentionally. Stop the harness before
 uninstalling and restart afterwards; already-loaded plugins and native trust
 records are outside file rollback. `docs/OPERATIONS.md` covers interrupted installs.
 
-## Security boundaries and remaining work
+### Security boundaries and remaining work
 
 This is a defense-in-depth **sensor and veto layer**, not a complete reference
 monitor. A tool already executed cannot be undone by a post-tool detector. Some
@@ -286,3 +312,29 @@ read its environment. This installer does not create that OS isolation.
 
 No `/compact` or `/prune` hook, override, replacement, or menu is installed.
 See `SECURITY.md`, `docs/OPERATIONS.md`, and `SETUP_PROMPT.md` before enforcement.
+
+## License
+
+<!-- showcase:license -->
+<!-- showcase:license:sha256=1e1da3e1b8f3b1434745e8bb2b65c4b9646d9e9805dee9275d59268bfda85bc4 -->
+<!-- showcase:license:body:start -->
+Code and documentation are licensed under the MIT License; see `LICENSE`.
+<!-- showcase:license:body:end -->
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->

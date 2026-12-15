@@ -1,0 +1,139 @@
+{
+ "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+ "evidence": {
+  "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+  "inputs": {
+   "description": "Monitor coding-agent boundaries and evaluate risk while keeping host authorization in control.",
+   "icon_sha256": "84cf4d7afb7f5d22b782f81bde7c40831b4b9b7191ea197b9b45ef95178940f3",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "cdb61f0eda001f5e7e0b51d547111296bdc4eb0264e6dc7aab57ca8b0d49ecfd",
+   "owner": "Jev-Engineering",
+   "repo": "jev-sentinel",
+   "topics": [
+    "agent-safety",
+    "coding-agents",
+    "complete-tech-ai-research",
+    "jev",
+    "python",
+    "workspace"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "e0fba13aa705b951bc978e7afbbf8c454fa32a1b481ce1833a0ccc2c8cffd547"
+   },
+   "docs/images/banner.png": {
+    "sha256": "3b6df1ed264a52cb0cd960d5a035b2d99d6406b49db9b8b5bb92568bd22969c8"
+   },
+   "docs/images/card.svg": {
+    "sha256": "d616f46f59bfa82bf6c28bf9a36bbe97a3028018c89a234495ab005e7a5222d5"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "180a1f0de965fe6db24530230578b640f24914de1be998c601350c346d1a47e3",
+ "inputs": {
+  "description": "Monitor coding-agent boundaries and evaluate risk while keeping host authorization in control.",
+  "icon_sha256": "84cf4d7afb7f5d22b782f81bde7c40831b4b9b7191ea197b9b45ef95178940f3",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "cdb61f0eda001f5e7e0b51d547111296bdc4eb0264e6dc7aab57ca8b0d49ecfd",
+  "owner": "Jev-Engineering",
+  "repo": "jev-sentinel",
+  "topics": [
+   "agent-safety",
+   "coding-agents",
+   "complete-tech-ai-research",
+   "jev",
+   "python",
+   "workspace"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 112836,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      64.1,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Jev"
+    },
+    {
+     "box": [
+      596.1,
+      257.9,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      704.2,
+      257.9,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "180a1f0de965fe6db24530230578b640f24914de1be998c601350c346d1a47e3",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1377840946,
+   "scale": 2,
+   "sha256": "3b6df1ed264a52cb0cd960d5a035b2d99d6406b49db9b8b5bb92568bd22969c8"
+  },
+  "card.svg": {
+   "bytes": 22636,
+   "fingerprint": "180a1f0de965fe6db24530230578b640f24914de1be998c601350c346d1a47e3",
+   "repository_id": 1377840946,
+   "sha256": "d616f46f59bfa82bf6c28bf9a36bbe97a3028018c89a234495ab005e7a5222d5"
+  }
+ },
+ "provenance": {
+  "fingerprint": "180a1f0de965fe6db24530230578b640f24914de1be998c601350c346d1a47e3",
+  "first_run_at": "2026-12-15T11:09:42Z",
+  "last_changed_at": "2026-12-15T11:10:37Z",
+  "last_run_at": "2026-12-15T11:10:37Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 2,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Jev-Engineering/jev-sentinel",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
